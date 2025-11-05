@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* css variables and base styles */
+:root{
+  --background: #fcfcfc;
+  --surface: #ffffff;
+  --highlight: #fae29b;
+  --accent: #fcc425;
+  --text-primary: #464646;
+  --text-secondary: #bebebf;
+}
+
+.dark{
+  --background: #0f172a;
+  --surface: #1f2937;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+}
+
+/* base body colors using vars */
+@layer base {
+  body {
+    background-color: var(--background);
+    color: var(--text-primary);
+    transition: background-color .2s, color .2s;
+  }
+}
+
+/* define component classes with @layer components and @apply */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center px-4 py-2 rounded-md font-medium;
+  }
+  .btn-primary {
+    @apply btn bg-[var(--accent)] text-white hover:bg-[var(--highlight)];
+  }
+  .card {
+    @apply bg-[var(--surface)] rounded-2xl shadow-sm p-6 border border-[#e9eaea];
+  }
+}
